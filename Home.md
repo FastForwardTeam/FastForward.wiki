@@ -1,5 +1,4 @@
 <div style = "text-align:center">
-<h1> FastForward Wiki </h1>
 
 
 <img src="https://avatars.githubusercontent.com/u/88992224?s=200&v=4" width="128" />
