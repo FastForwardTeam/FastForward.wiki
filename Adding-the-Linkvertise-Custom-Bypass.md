@@ -1,14 +1,8 @@
-<div align="center">
-<img src="https://avatars.githubusercontent.com/u/88992224?s=200&v=4" width="128" />
-
-# Adding the Linkvertise Custom Bypass
-
-
 ### Some builds of the FastForward Extension do not include a Linkvertise bypass by default. In this case, you will need to add the Linkvertise bypass manually. 
 Don't worry, it's quick and easy.
 
 
-<div align="left">
+
 <br>
 <br>
 
