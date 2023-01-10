@@ -29,6 +29,8 @@ If done correctly, it should look like this:
 <br>
 <img src=https://i.imgur.com/3bDC4KZ.png width="500">
 
+***
+
 ## Well Done! That's all
 
 Note: You will have to refresh any open linkvertise pages before fastforward will automatically redirect you.
