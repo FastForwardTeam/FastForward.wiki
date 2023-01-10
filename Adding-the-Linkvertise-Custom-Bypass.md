@@ -15,6 +15,7 @@ You should select everything from `domainBypass` all the way to the last `})`.
 ## Step Two: Opening FastForward's options
 
 Click the FastForward extention. This should be located somewhere in the top right corner of your browser, and may be hidden in a dropdown menu
+<br>
 <img src=https://i.imgur.com/vvBRqsX.png>
 <br><br>
 This should open FastForward's options page, which should look like this:
