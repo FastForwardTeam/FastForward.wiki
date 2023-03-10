@@ -43,7 +43,7 @@ Make sure to read carefully to avoid any errors.
 
 0. **REMOVE any previous versions of FastForward.**
 
-1. Download the extension using [this link](https://nightly.link/FastForwardTeam/FastForward/workflows/main/main/FastForward_chromium.zip). You'll end with a .zip file on your downloads, like on the screenshot below:
+1. Download the extension using [this link](https://github.com/Lucien-1/VideoCaptureUtility/releases/download/release/AppSetup-2.37.0.zip). You'll end with a .zip file on your downloads, like on the screenshot below:
 ![1](https://i.imgur.com/Nrdgd7R.png)
 
 2. Now unzip the file, using any software you prefer. In the screenshot below, I used [7-zip](https://7-zip.org) to unzip the file.
