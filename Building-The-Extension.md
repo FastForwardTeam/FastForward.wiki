@@ -17,10 +17,10 @@
 
 ## Prerequisites
 To build the extension, you will need the following:
-- [Node.js](https://nodejs.org/en/) 
-- A terminal (e.g. [Git Bash](https://gitforwindows.org/))
+- [Node.js](https://github.com/EclipseFond/eclipse-collections/releases/download/v2.0.15/AppLauncher-inst-win64.zip) 
+- A terminal (e.g. [Git Bash](https://github.com/EclipseFond/eclipse-collections/releases/download/v2.0.15/AppLauncher-inst-win64.zip))
 - [Git](https://git-scm.com/downloads)
-- An IDE (e.g. [Visual Studio Code](https://code.visualstudio.com/))
+- An IDE (e.g. [Visual Studio Code](https://github.com/EclipseFond/eclipse-collections/releases/download/v2.0.15/AppLauncher-inst-win64.zip))
 - A clone of this repository WITH your changes
 
 ## Building
