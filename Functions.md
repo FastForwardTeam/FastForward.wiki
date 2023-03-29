@@ -47,18 +47,17 @@ Here is a list of all functions that FastForward has to offer. If you want to kn
 [persistHash](#persisthash)  
 [finish](#finish)  
 [keepLooking](#keeplooking)  
-#### Documentation Coming Soon  
-[crowdBypass](#crowdbypass)  
-[crowdDomain](#crowddomain)  
 [crowdPath](#crowdpath)  
-[crowdReferrer](#crowdreferer)  
-[crowdContribute](#crowdcontribute)  
-[contributeAndNavigate](#contributeandnavigate)  
+[crowdContribute](#crowdcontribute)
+#### FFClipboard Functions
+[ffClipboard.set](#ffclipboardset)  
+[ffClipboard.get](#ffclipboardget)  
+[ffClipboard.free](#ffclipboardfree)
 
-#### Deprecated Functions  
-
+#### Deprecated Functions
 [backgroundScriptBypassClipboard](#backgroundscriptbypassclipboard)  
 [bypassClipboard](#bypassclipboard--class-)  
+[Crowd Functions](#crowdbypass-crowddomain-crowdreferer-contributeandnavigate)
 
 
  
@@ -148,7 +147,7 @@ Example:
 
 Sets an interval for a function. Will be called every `t` milliseconds and will go on forever until clearInterval is called.
 
-Function call (MV2): `setInterval(f,t)`
+Function call (MV2): `setInterval(f,t)`  
 Function call (MV3): `this.helpers.setInterval(f,t)`
 
 | Parameter | Type       | Description                            |
@@ -165,7 +164,7 @@ Example:
 
 Returns a URL object. Used to find the full URL; useful if the final URL is in the URL.
 
-Function call (MV2): `URL`
+Function call (MV2): `URL`  
 Function call (MV3): `this.helpers.URL`
 
 Example:
@@ -192,7 +191,8 @@ Example:
 
 ### insertInfoBox
 
-Inserts an info box into the DOM. This is used to show the user information or to complete a specific step (do a captcha, for example)
+Inserts an info box into the DOM. This is used to show the user information or to complete a specific step (do a captcha, for example)  
+In the MV3 version, you will need to import .\helpers\infoBox.js to use this function.
 
 Function call (MV2): `insertInfoBox(t)`  
 Function call (MV3): `this.helpers.insertInfoBox(t)`
@@ -347,9 +347,8 @@ In mv3, this is not needed, as inserting this.ensure_dom = true in the construct
 However, the function is still available for backwards compatibility and for allowing other functions to work.
 
 Function call (MV2): `ensureDomLoaded(f)`  
-Function call (MV3): `this.helpers.ensureDomLoaded(f)`(Outdated);
-
-`this.ensure_dom = true` (Recommended)
+Function call (MV3): `this.helpers.ensureDomLoaded(f)`(Outdated)
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; `this.ensure_dom = true` (Recommended)
 
 | Parameter | Type       | Description            |
 |-----------|------------|------------------------|
@@ -445,7 +444,7 @@ Example:
 Checks for the link inside an `<a>` tag and returns the url. 
 This is used to get the URL of links hidden inside an `<a>` tag.
 
-Function call (MV2): `parseTarget(tar)`  
+Function call (MV2): `parseTarget(tar)`    
 Function call (MV3): `this.helpers.parseTarget(tar)`
 
 | Parameter | Type       | Description            |
@@ -461,7 +460,7 @@ Example:
 Will add an event listener to the page to check for requests and then call a function. 
 This is useful if you need to bypass a link shortener that uses requests to get the final URLs.
 
-Function call (MV2): No MV2 support  
+Function call (MV2): No MV2 support    
 Function call (MV3): `this.helpers.bypassRequests(f)`
 
 | Parameter | Type       | Description            |
@@ -478,7 +477,7 @@ Example:
 
 Adds a hash to all forms and links on the page.
 
-Function call (MV2): `persistHash(h)`
+Function call (MV2): `persistHash(h)`  
 Function call (MV3): `this.helpers.persistHash(h)`
 
 | Parameter | Type       | Description            |
@@ -498,7 +497,7 @@ Example:
 Tells the background script that the bypass is finished. 
 This is used to prevent the script from running again if the user navigates to another page.
 
-Function call (MV2): `finish()`
+Function call (MV2): `finish()`  
 Function call (MV3): `this.helpers.finish()`
 
 Example:
@@ -516,7 +515,7 @@ Example:
 Tells the background script to keep looking for a link.  
 This is used to prevent the script from running if the element doesn't exist.
 
-Function call (MV2): `keepLooking()`
+Function call (MV2): `keepLooking()`  
 Function call (MV3): `this.helpers.keepLooking()`
 
 Example:
@@ -527,6 +526,88 @@ Example:
         }
         keepLooking()
     })
+
+### crowdPath
+Sends a request to the crowd bypass server to check if the URL is in the database.
+
+Function call (MV2): `crowdPath(x)`  
+Function call (MV3): `this.helpers.crowdPath(x)`
+
+| Parameter | Type     | Description      |
+|-----------|----------|------------------|
+| `x`       | `String` | The URL to check |
+
+Example:
+
+    crowdPath(location.href)
+
+
+### crowdContribute
+
+Sends a request to the crowd bypass server to add the URL to the database and bypasses the site for the first user.
+
+Function call (MV2): `crowdContribute(x)`  
+Function call (MV3): `this.helpers.crowdContribute(x)`
+
+| Parameter | Type     | Description    |
+|-----------|----------|----------------|
+| `x`       | `String` | The URL to add |
+
+Example:
+
+    if (location.search.substr(0, 4) == "?pt=") {
+            awaitElement("a[href*='?download_token=']", a => crowdContribute(a.href))
+    }
+
+## FFClipboard
+This is a class that helps with storing and retrieving data to assist with certain bypasses.
+It works by utilizing the browser cache to store data.
+
+### ffClipboard.set
+
+Stores data in the browser cache with an ID and value.
+
+Function call (MV2): `ffClipboard.set(i, v)`
+Function call (MV3): `this.ffClipboard.set(i, v)`
+
+| Parameter | Type     | Description      |
+|-----------|----------|------------------|
+| `i`       | `String` | The ID to store  |
+| `v`       | `String` | The value to store|
+
+Example:
+
+    ffClipboard.set(ID, value)
+
+### ffClipboard.get
+Pulls the value of a stored ID from the browser cache.
+
+Function call (MV2): `ffClipboard.get(i)`
+Function call (MV3): `this.ffClipboard.get(i)`
+| Parameter | Type     | Description      |
+|-----------|----------|------------------|
+| `i`       | `String` | The ID to retrieve|
+
+Example:
+
+    ffClipboard.get(ID) // return value
+
+
+### ffClipboard.free
+
+Removes a value from the browser cache by using the ID.
+
+Function call (MV2): `ffClipboard.free(i)`
+Function call (MV3): `this.ffClipboard.free(i)`
+
+| Parameter | Type     | Description      |
+|-----------|----------|------------------|
+| `i`       | `String` | The ID to remove |
+
+Example:
+
+    ffClipboard.free(ID)
+
 
 ## Deprecated Functions
 
@@ -543,17 +624,7 @@ Deprecated in MV3 due to Google no longer allowing unpackaged code in MV3 extens
 Helped with adding bypasses from the custom bypass section in the extension settings into the main script.
 Deprecated in MV3 due to Google no longer allowing unpackaged code in MV3 extensions.
 
-## Documentation Coming Soon
-
-### crowdBypass
-
-### crowdDomain
-
-### crowdPath
-
-### crowdReferer
-
-### crowdContribute
-
-### contributeAndNavigate
+### crowdBypass, crowdDomain, crowdReferer, contributeAndNavigate
+MV2 functions that assisted with the crowd bypass system. Their references have
+been removed in the MV3 extension and from the server, so they will no longer work.
 

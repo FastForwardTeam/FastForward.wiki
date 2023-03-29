@@ -167,7 +167,7 @@ It's because you forgot to extract twice the file. Please re-read step 3.
 
 <details> <summary> Linkvertise is not being bypassed </summary>
 
-Follow the instructions in [this guide](Adding-the-Linkvertise-Custom-Bypass.md) to add the custom bypass.
+Follow the instructions in [this guide](Linkvertise Bypass.md) to add the custom bypass.
 </details>
 
 ****
