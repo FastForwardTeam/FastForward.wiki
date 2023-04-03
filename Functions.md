@@ -527,86 +527,124 @@ Example:
         keepLooking()
     })
 
-### crowdPath
-Sends a request to the crowd bypass server to check if the URL is in the database.
+### crowdQuery
 
-Function call (MV2): `crowdPath(x)`  
-Function call (MV3): `this.helpers.crowdPath(x)`
+Dispatches a crowdQuery event. After calling `crowdQuery()`, you need to call the [`listenForCrowdResponse()`](#listenforcrowdresponse) function which returns a promise to get a response.
 
-| Parameter | Type     | Description      |
-|-----------|----------|------------------|
-| `x`       | `String` | The URL to check |
+**Function call (MV-3 only)**: `this.helpers.crowdQuery(domain, path)`
+
+| Parameter | Type     | Description                                                                                                        |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| `domain`  | `String` | The domain to include in the event detail. Include subdomain if not www.                                           |
+| `path`    | `String` | The path to include in the event detail. Query string also goes here like a?b=c. Drop the first slash 'a' not '/a' |
 
 Example:
 
-    crowdPath(location.href)
-
+```javascript
+this.helpers.crowdQuery("example.com", "a?b=c");
+listenForCrowdResponse().then((response) => {
+  // handle response
+});
+```
 
 ### crowdContribute
 
-Sends a request to the crowd bypass server to add the URL to the database and bypasses the site for the first user.
+This function dispatches a `crowdContribute` event.
 
-Function call (MV2): `crowdContribute(x)`  
-Function call (MV3): `this.helpers.crowdContribute(x)`
+**Function call (MV-3 only):** `this.helpers.crowdContribute(domain, path, target)`
 
-| Parameter | Type     | Description    |
-|-----------|----------|----------------|
-| `x`       | `String` | The URL to add |
+| Parameter | Type   | Description                                                             |
+| --------- | ------ | ----------------------------------------------------------------------- |
+| domain    | string | The domain. Include subdomain if not www.                               |
+| path      | string | The path. Query string also goes here like a?b=c. Drop the first slash. |
+| target    | string | The target must be a fully qualified URL including the protocol.        |
 
-Example:
+**Example:**
 
-    if (location.search.substr(0, 4) == "?pt=") {
-            awaitElement("a[href*='?download_token=']", a => crowdContribute(a.href))
-    }
+```javascript
+this.helpers.crowdContribute(
+  "example.com",
+  "path/to/page?a=b",
+  "https://target.com"
+);
+```
 
-## FFClipboard
-This is a class that helps with storing and retrieving data to assist with certain bypasses.
-It works by utilizing the browser cache to store data.
+### listenForCrowdResponse
 
-### ffClipboard.set
+This function is to be used after dispatching a `crowdQuery` event.
 
-Stores data in the browser cache with an ID and value.
+**Function call (MV-3 only):** `this.helpers.listenForCrowdResponse()`
 
-Function call (MV2): `ffClipboard.set(i, v)`
-Function call (MV3): `this.ffClipboard.set(i, v)`
+**Returns:** A promise that will resolve into the target listed on the Crowd Bypass server.
 
-| Parameter | Type     | Description      |
-|-----------|----------|------------------|
-| `i`       | `String` | The ID to store  |
-| `v`       | `String` | The value to store|
+**Example:**
 
-Example:
+```javascript
+this.helpers.listenForCrowdResponse().then((path) => {
+  console.log(path);
+});
+```
 
-    ffClipboard.set(ID, value)
+## ffclipboard
 
-### ffClipboard.get
-Pulls the value of a stored ID from the browser cache.
+This ffclipboard API is used for cross-domain temporary storage. It allows you to store variables that can be used on multiple sites. It provides methods for setting, clearing and getting values in the ffclipboard.
 
-Function call (MV2): `ffClipboard.get(i)`
-Function call (MV3): `this.ffClipboard.get(i)`
-| Parameter | Type     | Description      |
-|-----------|----------|------------------|
-| `i`       | `String` | The ID to retrieve|
+### ffclipboard.get
 
-Example:
+This function gets a value from the ffclipboard.
 
-    ffClipboard.get(ID) // return value
+**Function call (MV3):** `this.helpers.ffclipboard.get(key)`
 
+| Parameter | Type   | Description                   |
+| --------- | ------ | ----------------------------- |
+| key       | string | The key to get the value for. |
 
-### ffClipboard.free
+**Returns:** A promise that resolves with the value.
 
-Removes a value from the browser cache by using the ID.
+**Example:**
 
-Function call (MV2): `ffClipboard.free(i)`
-Function call (MV3): `this.ffClipboard.free(i)`
+```javascript
+this.helpers.ffclipboard.get("key").then((value) => {
+  console.log(value);
+});
+```
 
-| Parameter | Type     | Description      |
-|-----------|----------|------------------|
-| `i`       | `String` | The ID to remove |
+### ffclipboard.set
 
-Example:
+This function sets a value in the ffclipboard.
 
-    ffClipboard.free(ID)
+**Note:** Remember to clear the value from the ffclipboard as soon as you are done using it, as `browser.storage` is limited.
+
+**Function call (MV-3 only):** `this.helpers.ffclipboard.set(key, value)`
+
+| Parameter | Type   | Description                   |
+| --------- | ------ | ----------------------------- |
+| key       | string | The key to set the value for. |
+| value     | any    | The value to set.             |
+
+**Example:**
+
+```javascript
+this.helpers.ffclipboard.set("key", "value");
+```
+
+### ffclipboard.clear
+
+This function clears a value from the ffclipboard.
+
+**Function call (MV-3 only):** `this.helpers.ffclipboard.clear(key)`
+
+| Parameter | Type   | Description                     |
+| --------- | ------ | ------------------------------- |
+| key       | string | The key to clear the value for. |
+
+**Note:** Remember to clear the value from the ffclipboard as soon as you are done using it, as `browser.storage` is limited.
+
+**Example:**
+
+```javascript
+this.helpers.ffclipboard.clear("key");
+```
 
 
 ## Deprecated Functions
