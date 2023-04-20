@@ -579,7 +579,7 @@ this.helpers.crowdContribute(
 
 Dispatches a `followAndContribute` event. To be used when target http 3xx redirects to the final destination.
 
-**Function call:** `followAndContribute(domain, path, target)`
+**Function call:** `this.helpers.followAndContribute(domain, path, target)`
 
 | Parameter | Type   | Description                                                             |
 | --------- | ------ | ----------------------------------------------------------------------- |
@@ -591,7 +591,7 @@ Dispatches a `followAndContribute` event. To be used when target http 3xx redire
 
 ```javascript
 
-followAndContribute(
+this.helpers.followAndContribute(
   "example.com",
   "path/to/page?a=b",
   "https://one-time-link.example"
