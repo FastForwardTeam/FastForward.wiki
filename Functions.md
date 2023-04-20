@@ -47,8 +47,10 @@ Here is a list of all functions that FastForward has to offer. If you want to kn
 [persistHash](#persisthash)  
 [finish](#finish)  
 [keepLooking](#keeplooking)  
-[crowdPath](#crowdpath)  
-[crowdContribute](#crowdcontribute)
+#### Crowd Bypass Functions
+[crowdquery](#crowdquery)
+[crowdContribute](#crowdContribute)
+[followAndContribute](#followAndContribute)
 #### FFClipboard Functions
 [ffClipboard.set](#ffclipboardset)  
 [ffClipboard.get](#ffclipboardget)  
