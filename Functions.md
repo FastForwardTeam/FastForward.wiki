@@ -527,11 +527,15 @@ Example:
         keepLooking()
     })
 
+## Crowd Bypass Functions
+
 ### crowdQuery
 
-Dispatches a crowdQuery event. After calling `crowdQuery()`, you need to call the [`listenForCrowdResponse()`](#listenforcrowdresponse) function which returns a promise to get a response.
+Dispatches a crowdQuery event and returns a promise to get the response.
 
 **Function call (MV-3 only)**: `this.helpers.crowdQuery(domain, path)`
+
+**Returns:** A promise that will resolve into the target listed on the Crowd Bypass server.
 
 | Parameter | Type     | Description                                                                                                        |
 | --------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -541,8 +545,7 @@ Dispatches a crowdQuery event. After calling `crowdQuery()`, you need to call th
 Example:
 
 ```javascript
-this.helpers.crowdQuery("example.com", "a?b=c");
-listenForCrowdResponse().then((response) => {
+this.helpers.crowdQuery("example.com", "a?b=c").then((response) => {
   // handle response
 });
 ```
@@ -565,25 +568,34 @@ This function dispatches a `crowdContribute` event.
 this.helpers.crowdContribute(
   "example.com",
   "path/to/page?a=b",
-  "https://target.com"
+  "https://destination.example"
 );
 ```
 
-### listenForCrowdResponse
 
-This function is to be used after dispatching a `crowdQuery` event.
+### followAndContribute
 
-**Function call (MV-3 only):** `this.helpers.listenForCrowdResponse()`
+Dispatches a `followAndContribute` event. To be used when target http 3xx redirects to the final destination.
 
-**Returns:** A promise that will resolve into the target listed on the Crowd Bypass server.
+**Function call:** `followAndContribute(domain, path, target)`
+
+| Parameter | Type   | Description                                                             |
+| --------- | ------ | ----------------------------------------------------------------------- |
+| domain    | string | The domain. Include subdomain if not www.                               |
+| path      | string | The path. Query string also goes here like a?b=c. Drop the first slash. |
+| target    | string | The target must be a fully qualified URL including the protocol.        |
 
 **Example:**
 
 ```javascript
-this.helpers.listenForCrowdResponse().then((path) => {
-  console.log(path);
-});
+
+followAndContribute(
+  "example.com",
+  "path/to/page?a=b",
+  "https://one-time-link.example"
+);
 ```
+
 
 ## ffclipboard
 
